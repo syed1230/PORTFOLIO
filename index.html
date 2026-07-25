@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shaguftha Syed | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080810;
+  --card:#0f0f1a;
+  --card2:#14141f;
+  --border:rgba(255,255,255,0.08);
+  --txt:#f0f0ff;
+  --txt2:#9898b8;
+  --txt3:#5a5a7a;
+  --violet:#7c5cfc;
+  --pink:#f472b6;
+  --teal:#2dd4bf;
+  --amber:#fbbf24;
+  --green:#4ade80;
+  --orange:#fb923c;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4}
+
+/* ambient glows */
+.glow1{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,252,0.08),transparent 70%);top:-200px;left:-200px;pointer-events:none;z-index:0}
+.glow2{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(244,114,182,0.06),transparent 70%);bottom:-150px;right:-150px;pointer-events:none;z-index:0}
+.glow3{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,0.05),transparent 70%);top:50%;right:10%;pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,16,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:800;background:linear-gradient(135deg,#7c5cfc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--txt2);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--txt)}
+.nav-cta{background:linear-gradient(135deg,#7c5cfc,#f472b6);color:white;border:none;padding:9px 20px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;font-family:'Inter',sans-serif;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.85}
+
+/* MAIN */
+main{position:relative;z-index:1}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 40px 80px;text-align:center;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,92,252,0.1);border:1px solid rgba(124,92,252,0.25);border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;color:#a78bfa;margin-bottom:24px}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#7c5cfc;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(42px,7vw,80px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 .line1{display:block;color:var(--txt)}
+.hero h1 .line2{display:block;background:linear-gradient(135deg,#7c5cfc,#f472b6,#2dd4bf);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shift 4s ease-in-out infinite alternate}
+@keyframes shift{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(30deg)}}
+.hero-sub{font-size:18px;color:var(--txt2);max-width:520px;margin:0 auto 16px;line-height:1.6}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:36px}
+.htag{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--txt2)}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#7c5cfc,#f472b6);color:white;border:none;padding:14px 28px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;font-family:'Inter',sans-serif;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,92,252,0.3)}
+.btn-secondary{background:transparent;color:var(--txt);border:1px solid var(--border);padding:14px 28px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;font-family:'Inter',sans-serif;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{background:var(--card);border-color:var(--txt3);transform:translateY(-2px)}
+
+/* scroll indicator */
+.scroll-ind{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--txt3);font-size:11px}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,transparent,var(--txt3));animation:scrolldown 2s ease-in-out infinite}
+@keyframes scrolldown{0%,100%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* SECTIONS */
+section{padding:100px 40px;max-width:1200px;margin:0 auto}
+.section-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:12px}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:48px;color:var(--txt)}
+.section-title span{background:linear-gradient(135deg,#7c5cfc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:80px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;transition:transform 0.2s,border-color 0.2s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(124,92,252,0.3)}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:800;background:linear-gradient(135deg,#7c5cfc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:12px;color:var(--txt2);margin-top:4px;font-weight:500}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.skill-cat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;transition:all 0.2s}
+.skill-cat:hover{border-color:rgba(124,92,252,0.3);transform:translateY(-3px)}
+.skill-cat-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.skill-cat-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;padding:5px 11px;font-size:12px;font-weight:500;color:var(--txt2)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all 0.3s;position:relative}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(124,92,252,0.3);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.project-header{padding:24px 24px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.project-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.project-links{display:flex;gap:8px}
+.plink{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;transition:all 0.2s;color:var(--txt2)}
+.plink:hover{background:rgba(124,92,252,0.15);border-color:rgba(124,92,252,0.3);color:var(--txt)}
+.project-body{padding:0 24px 24px}
+.project-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;color:var(--txt)}
+.project-desc{font-size:13px;color:var(--txt2);line-height:1.65;margin-bottom:16px}
+.project-stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack-tag{background:rgba(124,92,252,0.1);border:1px solid rgba(124,92,252,0.2);border-radius:6px;padding:3px 9px;font-size:11px;font-weight:600;color:#a78bfa}
+
+/* featured project */
+.project-card.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.project-card.featured .project-header{padding:28px 28px 20px}
+.project-card.featured .project-body{padding:0 28px 28px}
+.project-card.featured .project-title{font-size:20px}
+.project-card.featured .project-desc{font-size:14px}
+.featured-badge{position:absolute;top:16px;right:16px;background:linear-gradient(135deg,#7c5cfc,#f472b6);color:white;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:1px;text-transform:uppercase}
+.project-preview{background:linear-gradient(135deg,rgba(124,92,252,0.15),rgba(244,114,182,0.1));display:flex;align-items:center;justify-content:center;font-size:60px;min-height:200px}
+
+/* HACKATHONS */
+.hack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.hack-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start;transition:all 0.2s}
+.hack-card:hover{border-color:rgba(251,191,36,0.3);transform:translateY(-3px)}
+.hack-icon{width:40px;height:40px;border-radius:10px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hack-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.hack-date{font-size:11px;color:var(--txt3);font-weight:600}
+
+/* CERTS */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:12px;transition:all 0.2s}
+.cert-card:hover{border-color:rgba(74,222,128,0.3);transform:translateY(-2px)}
+.cert-icon{font-size:20px}
+.cert-name{font-size:13px;font-weight:600;color:var(--txt)}
+.cert-issuer{font-size:11px;color:var(--txt3);margin-top:2px}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:16px}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;gap:16px;transition:all 0.2s}
+.exp-card:hover{border-color:rgba(124,92,252,0.3);transform:translateX(4px)}
+.exp-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.exp-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--txt)}
+.exp-org{font-size:13px;color:var(--violet);font-weight:600;margin-top:2px}
+.exp-date{font-size:11px;color:var(--txt3);margin-top:2px}
+.exp-desc{font-size:13px;color:var(--txt2);margin-top:10px;line-height:1.6}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-info{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px}
+.contact-info h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.contact-info p{color:var(--txt2);font-size:14px;line-height:1.6;margin-bottom:24px}
+.contact-links{display:flex;flex-direction:column;gap:12px}
+.clink{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card2);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--txt);font-size:13px;font-weight:500;transition:all 0.2s}
+.clink:hover{border-color:rgba(124,92,252,0.3);transform:translateX(4px)}
+.clink-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.contact-card{background:linear-gradient(135deg,rgba(124,92,252,0.12),rgba(244,114,182,0.08));border:1px solid rgba(124,92,252,0.2);border-radius:20px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.contact-card h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
+.contact-card p{color:var(--txt2);font-size:14px;line-height:1.6}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:32px 40px;text-align:center;color:var(--txt3);font-size:13px}
+footer span{background:linear-gradient(135deg,#7c5cfc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  section{padding:70px 20px}
+  .hero{padding:100px 20px 60px}
+  .project-card.featured{grid-template-columns:1fr}
+  .project-preview{display:none}
+  .contact-wrap{grid-template-columns:1fr}
+  footer{padding:24px 20px}
+}
+
+/* color variants */
+.c-violet{background:rgba(124,92,252,0.12);color:#a78bfa}
+.c-pink{background:rgba(244,114,182,0.12);color:#f9a8d4}
+.c-teal{background:rgba(45,212,191,0.12);color:#5eead4}
+.c-amber{background:rgba(251,191,36,0.12);color:#fcd34d}
+.c-green{background:rgba(74,222,128,0.12);color:#86efac}
+.c-orange{background:rgba(251,146,60,0.12);color:#fdba74}
+</style>
+</head>
+<body>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+<div class="glow3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SS.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:shaguftha1505@gmail.com" class="nav-cta">Hire Me ✨</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Open to Opportunities — 2026
+    </div>
+    <h1>
+      <span class="line1">Shaguftha Syed</span>
+      <span class="line2">AI Developer & Builder</span>
+    </h1>
+    <p class="hero-sub">Computer Science Engineering student building AI agents, full-stack apps & open source projects that solve real problems.</p>
+    <div class="hero-tags">
+      <span class="htag">🤖 AI Agents</span>
+      <span class="htag">⚡ Full Stack</span>
+      <span class="htag">🔐 Cybersecurity</span>
+      <span class="htag">🎨 UI/UX</span>
+      <span class="htag">🌐 Open Source</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work 🚀</a>
+      <a href="https://github.com/syed1230" target="_blank" class="btn-secondary">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shaguftha-syed-1521a2361/" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</div>
+
+<!-- ABOUT / STATS -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Who Am <span>I?</span></div>
+  <div class="stats">
+    <div class="stat fade-in">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div class="stat fade-in">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Hackathons</div>
+    </div>
+    <div class="stat fade-in">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+    <div class="stat fade-in">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Languages Spoken</div>
+    </div>
+    <div class="stat fade-in">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Curiosity</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Skills</div>
+  <div class="section-title">What I <span>Know</span></div>
+  <div class="skills-grid">
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-title">
+        <div class="skill-cat-icon c-violet">💻</div>
+        Programming Languages
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-title">
+        <div class="skill-cat-icon c-pink">🎨</div>
+        Frontend Development
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">Vite</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-title">
+        <div class="skill-cat-icon c-teal">🤖</div>
+        AI & Automation
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">n8n</span>
+        <span class="skill-tag">Groq AI</span>
+        <span class="skill-tag">Gemini API</span>
+        <span class="skill-tag">Tavily Search</span>
+        <span class="skill-tag">PaddleOCR</span>
+        <span class="skill-tag">OpenCV</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-title">
+        <div class="skill-cat-icon c-amber">🛠️</div>
+        Tools & Platforms
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">Replit</span>
+        <span class="skill-tag">Render</span>
+        <span class="skill-tag">Vercel</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-title">
+        <div class="skill-cat-icon c-green">📚</div>
+        Libraries & Frameworks
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">React Query</span>
+        <span class="skill-tag">OpenCV</span>
+        <span class="skill-tag">PaddleOCR</span>
+        <span class="skill-tag">FastAPI</span>
+      </div>
+    </div>
+    <div class="skill-cat fade-in">
+      <div class="skill-cat-title">
+        <div class="skill-cat-icon c-orange">🔐</div>
+        Interests
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Cybersecurity</span>
+        <span class="skill-tag">UI/UX Design</span>
+        <span class="skill-tag">Open Source</span>
+        <span class="skill-tag">AI Agents</span>
+        <span class="skill-tag">Photography</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <div class="section-title">Things I've <span>Built</span></div>
+  <div class="projects-grid">
+
+    <!-- Featured: StudyMate AI -->
+    <div class="project-card featured fade-in">
+      <div>
+        <div class="project-header">
+          <div class="project-icon c-violet">🤖</div>
+          <div class="project-links">
+            <a href="https://github.com/syed1230" target="_blank" class="plink" title="GitHub">⌥</a>
+            <a href="http://shagufthacodes.me/StudyMate_AI/" target="_blank" class="plink" title="Live Demo">↗</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="featured-badge">⭐ Featured</div>
+          <div class="project-title">StudyMate AI — Student Agent</div>
+          <div class="project-desc">A full AI agent (not just a chatbot!) that tracks student tasks, searches the internet for study topics, builds study schedules, and saves everything to Google Sheets. Built with n8n, Groq AI, Tavily Search, and a custom aesthetic frontend with 4 switchable themes.</div>
+          <div class="project-stack">
+            <span class="stack-tag">n8n</span>
+            <span class="stack-tag">Groq AI</span>
+            <span class="stack-tag">Tavily Search</span>
+            <span class="stack-tag">Google Sheets API</span>
+            <span class="stack-tag">HTML/CSS/JS</span>
+            <span class="stack-tag">Render</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-preview">🎓</div>
+    </div>
+
+    <!-- Cyber Calm AI -->
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-icon c-pink">🛡️</div>
+        <div class="project-links">
+          <a href="https://github.com/syed1230/cyber-calm-aid" target="_blank" class="plink">⌥</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Cyber Calm AI</div>
+        <div class="project-desc">AI-powered communication safety platform that detects cyberbullying and harmful messages. Classifies messages into Safe/Warning/Harmful with emotion detection, smart chat analysis, and dashboard insights.</div>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Tailwind CSS</span>
+          <span class="stack-tag">React Query</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDFC Document AI -->
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-icon c-amber">📄</div>
+        <div class="project-links">
+          <a href="https://github.com/syed1230/idfc-document-ai" target="_blank" class="plink">⌥</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">IDFC Document AI — OCR System</div>
+        <div class="project-desc">OCR-based document intelligence system for scanned vehicle loan PDFs. Built for IIT Guwahati Hackathon (IDFC GenAI Track). Automates extraction of structured fields with confidence scoring and JSON output.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">PaddleOCR</span>
+          <span class="stack-tag">OpenCV</span>
+          <span class="stack-tag">Regex</span>
+          <span class="stack-tag">JSON</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Tourism Navigator -->
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-icon c-teal">🌍</div>
+        <div class="project-links">
+          <a href="https://github.com/syed1230/AI-Tourism-Navigator" target="_blank" class="plink">⌥</a>
+          <a href="https://ai-tourism-navigator--shaguftha1505.replit.app" target="_blank" class="plink">↗</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">AI Tourism Navigator</div>
+        <div class="project-desc">AI-powered tourism web application for smart destination exploration and travel assistance. Features responsive modern UI with interactive frontend components for immersive travel discovery.</div>
+        <div class="project-stack">
+          <span class="stack-tag">HTML</span>
+          <span class="stack-tag">CSS</span>
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Replit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ParentReach -->
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-icon c-green">📞</div>
+        <div class="project-links">
+          <a href="https://github.com/syed1230" target="_blank" class="plink">⌥</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">ParentReach — School Connect App</div>
+        <div class="project-desc">Real-world app built for school teachers to manage parent communication. Features Excel upload, call tracking with status management, follow-up reminders, and CSV export. Solves actual school admin problems.</div>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">PWA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Portfolio -->
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <div class="project-icon c-orange">✨</div>
+        <div class="project-links">
+          <a href="https://github.com/syed1230/Letter" target="_blank" class="plink">⌥</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Interactive Letter Web Experience</div>
+        <div class="project-desc">Advanced interactive web experience with typing animations, glassmorphism UI, emotional interaction flows, and dynamic frontend effects. Showcases deep CSS and animation skills.</div>
+        <div class="project-stack">
+          <span class="stack-tag">HTML</span>
+          <span class="stack-tag">CSS</span>
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">Animations</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="section-title">What I've <span>Done</span></div>
+  <div class="exp-list">
+    <div class="exp-card fade-in">
+      <div class="exp-icon c-violet">⚡</div>
+      <div>
+        <div class="exp-title">Technical Wing Member</div>
+        <div class="exp-org">ReLU Club — Amrita Vishwa Vidyapeetham</div>
+        <div class="exp-date">Jan 2026 – Present</div>
+        <div class="exp-desc">Contributing to technical projects and collaborative development activities. Supporting peer learning, technical engagement, and innovation-focused university initiatives.</div>
+      </div>
+    </div>
+    <div class="exp-card fade-in">
+      <div class="exp-icon c-pink">🌸</div>
+      <div>
+        <div class="exp-title">Open Source Contributor</div>
+        <div class="exp-org">GirlScript Summer of Code (GSSoC) 2026</div>
+        <div class="exp-date">2026</div>
+        <div class="exp-desc">Promoted open source awareness and community engagement among students. Organized technical outreach, collaborative learning, and encouraged developer community participation.</div>
+      </div>
+    </div>
+    <div class="exp-card fade-in">
+      <div class="exp-icon c-teal">💻</div>
+      <div>
+        <div class="exp-title">Open Source Developer</div>
+        <div class="exp-org">GitHub Public Repositories</div>
+        <div class="exp-date">2024 – Present</div>
+        <div class="exp-desc">Actively building and maintaining AI-powered and frontend-focused web applications. Contributing to project documentation, responsive UI components, and deployment workflows.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HACKATHONS -->
+<section>
+  <div class="section-label">Competitions</div>
+  <div class="section-title">Hackathons I've <span>Joined</span></div>
+  <div class="hack-grid">
+    <div class="hack-card fade-in">
+      <div class="hack-icon">🏆</div>
+      <div>
+        <div class="hack-title">National AI/ML Hackathon — Vivriti Capital</div>
+        <div class="hack-date">YUVAAN | March 2026</div>
+      </div>
+    </div>
+    <div class="hack-card fade-in">
+      <div class="hack-icon">🧠</div>
+      <div>
+        <div class="hack-title">Convolve 4.0 — Pan IIT AI/ML Hackathon</div>
+        <div class="hack-date">Unstop | February 2026</div>
+      </div>
+    </div>
+    <div class="hack-card fade-in">
+      <div class="hack-icon">⚡</div>
+      <div>
+        <div class="hack-title">Hack X Amrita 2.0</div>
+        <div class="hack-date">February 2026</div>
+      </div>
+    </div>
+    <div class="hack-card fade-in">
+      <div class="hack-icon">🎓</div>
+      <div>
+        <div class="hack-title">IIT Guwahati — IDFC GenAI Track</div>
+        <div class="hack-date">Built OCR Document AI System</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section>
+  <div class="section-label">Credentials</div>
+  <div class="section-title">My <span>Certifications</span></div>
+  <div class="cert-grid">
+    <div class="cert-card fade-in">
+      <div class="cert-icon">✅</div>
+      <div>
+        <div class="cert-name">SQL (Basic)</div>
+        <div class="cert-issuer">HackerRank</div>
+      </div>
+    </div>
+    <div class="cert-card fade-in">
+      <div class="cert-icon">💼</div>
+      <div>
+        <div class="cert-name">Software Engineering Virtual Experience</div>
+        <div class="cert-issuer">Accenture</div>
+      </div>
+    </div>
+    <div class="cert-card fade-in">
+      <div class="cert-icon">🔷</div>
+      <div>
+        <div class="cert-name">Technology Virtual Internship</div>
+        <div class="cert-issuer">Deloitte</div>
+      </div>
+    </div>
+    <div class="cert-card fade-in">
+      <div class="cert-icon">🐙</div>
+      <div>
+        <div class="cert-name">GitHub Student Developer Pack</div>
+        <div class="cert-issuer">GitHub Education</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">Let's <span>Connect</span></div>
+  <div class="contact-wrap">
+    <div class="contact-info fade-in">
+      <h3>Say Hello! 👋</h3>
+      <p>I'm always open to discussing new projects, creative ideas, internship opportunities, or collaborations. Feel free to reach out!</p>
+      <div class="contact-links">
+        <a href="mailto:shaguftha1505@gmail.com" class="clink">
+          <div class="clink-icon c-violet">📧</div>
+          shaguftha1505@gmail.com
+        </a>
+        <a href="https://github.com/syed1230" target="_blank" class="clink">
+          <div class="clink-icon c-teal">⌥</div>
+          github.com/syed1230
+        </a>
+        <a href="https://www.linkedin.com/in/shaguftha-syed-1521a2361/" target="_blank" class="clink">
+          <div class="clink-icon c-pink">💼</div>
+          linkedin.com/in/shaguftha-syed
+        </a>
+        <a href="http://shagufthacodes.me" target="_blank" class="clink">
+          <div class="clink-icon c-amber">🌐</div>
+          shagufthacodes.me
+        </a>
+      </div>
+    </div>
+    <div class="contact-card fade-in">
+      <div style="font-size:48px">🚀</div>
+      <h3>Open To Work</h3>
+      <p>Looking for internships, freelance projects, and open source collaborations in AI, Full Stack, and Cybersecurity.</p>
+      <a href="mailto:shaguftha1505@gmail.com" class="btn-primary">Send Me a Message ✉️</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with ❤️ by <span>Shaguftha Syed</span> · 2026 · All rights reserved</p>
+</footer>
+
+<script>
+// Fade in on scroll
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// Nav active state
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if(window.scrollY > 50){
+    nav.style.background = 'rgba(8,8,16,0.95)';
+  } else {
+    nav.style.background = 'rgba(8,8,16,0.8)';
+  }
+});
+</script>
+</body>
+</html>
